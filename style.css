@@ -1,0 +1,156 @@
+/* style.css */
+
+/* Global setting for smooth scrolling behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* -------------------------------------- */
+/* Profile Picture Animation (New) */
+/* -------------------------------------- */
+
+/* Base size: 16rem (256px) */
+.profile-pic-container {
+    width: 16rem;
+    height: 16rem;
+    transition: width 0.4s ease-in-out, height 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+    cursor: pointer;
+}
+
+.profile-pic-container:hover {
+    /* 16rem * 1.5 = 24rem (384px) */
+    width: 24rem;
+    height: 24rem;
+    box-shadow: 0 0 40px rgba(255, 127, 0, 0.6); 
+}
+
+/* Responsive adjustment for larger screens (matching Tailwind 'md') */
+@media (min-width: 768px) {
+    /* Base size for md and up: 24rem (384px) */
+    .profile-pic-container {
+        width: 24rem;
+        height: 24rem;
+    }
+    .profile-pic-container:hover {
+        /* 24rem * 1.5 = 36rem (576px) */
+        width: 36rem; 
+        height: 36rem;
+    }
+}
+
+
+/* -------------------------------------- */
+/* Scroll-Based Reveal Animation Styles */
+/* -------------------------------------- */
+.animate-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delay modifiers for staggered effect */
+.animate-item[data-delay="100"].is-visible { transition-delay: 0.1s; }
+.animate-item[data-delay="200"].is-visible { transition-delay: 0.2s; }
+.animate-item[data-delay="300"].is-visible { transition-delay: 0.3s; }
+.animate-item[data-delay="400"].is-visible { transition-delay: 0.4s; }
+.animate-item[data-delay="500"].is-visible { transition-delay: 0.5s; }
+
+/* -------------------------------------- */
+/* Custom Animated Background Styles */
+/* -------------------------------------- */
+
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -10; 
+    background-image: radial-gradient(rgba(255, 127, 0, 0.1) 1px, transparent 1px); 
+    background-size: 20px 20px;
+    animation: moveBackground 60s linear infinite;
+}
+
+@keyframes moveBackground {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        /* Slow diagonal movement for subtle effect */
+        background-position: 100vw 100vh; 
+    }
+}
+/* -------------------------------------- */
+
+/* Custom styles for tabbed interface */
+.tab-button.active {
+    border-bottom: 3px solid #FF7F00; /* accent-orange */
+    color: #FF7F00;
+}
+/* -------------------------------------- */
+
+/* -------------------------------------- */
+/* Project Modal Styles */
+/* -------------------------------------- */
+
+/* Added to body via JS when modal is open to prevent background scrolling */
+.modal-active {
+    overflow: hidden;
+}
+
+/* Modal Content Transition for entry animation */
+.modal-content {
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+    position: relative; 
+    z-index: 110;
+}
+.modal-content.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Styling for images inside the modal grid */
+.modal-image-item {
+    padding-top: 66.66%; /* Maintain a 3:2 aspect ratio for images */
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px; /* rounded-lg */
+    border: 1px solid rgba(255, 127, 0, 0.5); /* border-accent-orange/50 */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    background-color: #1A1A1A; /* primary-dark fallback */
+    
+    /* Image Staggered Entry Animation */
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out, opacity 0.4s ease-out; 
+    cursor: zoom-in; 
+    
+    /* Initial state for staggered entry */
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* Hover Effect for Project Images */
+.modal-image-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(255, 127, 0, 0.4); /* Stronger shadow on hover */
+}
+
+/* Class to trigger the entry animation (applied by JS with delay) */
+.modal-image-item.animated-enter {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* The actual image now sits inside the item container */
+.modal-image-item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block; 
+}
